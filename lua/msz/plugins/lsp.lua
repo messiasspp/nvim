@@ -44,7 +44,7 @@ return {
   },
   {
     'williamboman/mason.nvim',
-    cmd = 'Mason',
+    cmd = { 'Mason', 'MasonInstall', 'MasonUpdate', 'MasonUninstall', 'MasonUninstallAll', 'MasonLog' },
     opts = {
       ui = {
         border = 'rounded',
