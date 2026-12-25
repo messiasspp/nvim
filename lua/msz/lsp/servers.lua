@@ -27,7 +27,9 @@ M.list = {
   },
   {
     id = 'omnisharp',
-    version = nil,
+    -- Pin to v1.39.15: mason-registry requests omnisharp-linux-x64-net6.0.zip,
+    -- which was dropped in OmniSharp v1.40.0/v2.0.0.
+    version = 'v1.39.15',
     install_by_mason = true,
     ensure_installed = true,
     setup = {

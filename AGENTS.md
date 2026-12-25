@@ -4,7 +4,7 @@
 
 This repository contains a modular, personal Neovim configuration written entirely in Lua, scoped under the `msz` namespace, and managed using [lazy.nvim](https://github.com/folke/lazy.nvim).
 
-The configuration is structured for full-stack and backend development, with dedicated setups for .NET (C#), TypeScript/JavaScript, Python, Go, Docker, and Clojure, integrating Mason, LSP, DAP (debugging), AI assistance (Avante.nvim), and custom UI components.
+The configuration is structured for full-stack and backend development, with dedicated setups for .NET (C#), TypeScript/JavaScript, Python, Go, Docker, and Clojure, integrating Mason, LSP, DAP (debugging), and custom UI components.
 
 ---
 
