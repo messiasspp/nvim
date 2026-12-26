@@ -37,38 +37,38 @@ vim.o.hidden = true
 
 -- words
 vim.opt.iskeyword:append("-")
-vim.g.backspace = "indent,eol,start,nostop"
+vim.o.backspace = "indent,eol,start,nostop"
 vim.o.clipboard = "unnamedplus"
 
 -- split window
 vim.o.splitright = true
-vim.g.splitbellow = true
+vim.o.splitbelow = true
 vim.o.splitkeep = "screen"
 vim.o.startofline = true
 
 -- navigation
 vim.o.scrolloff = 3
-vim.g.mouse = "a"
+vim.o.mouse = "a"
 
 -- file
 vim.o.swapfile = false
-vim.g.encoding = "utf-8"
+vim.o.encoding = "utf-8"
 
 -- command bar
-vim.g.wildmenu = true
+vim.o.wildmenu = true
 vim.o.cmdheight = 0
-vim.g.showcmd = false
-vim.g.showcmdloc = "statusline"
+vim.o.showcmd = false
+vim.o.showcmdloc = "statusline"
 
 -- edditing
-vim.g.ttimeout = true
-vim.g.ttimeoutlen = 50
-vim.g.updatetime = 4000
+vim.o.ttimeout = true
+vim.o.ttimeoutlen = 50
+vim.o.updatetime = 4000
 vim.o.confirm = true
 
 -- search
-vim.g.showmatch = true
-vim.g.incsearch = true
+vim.o.showmatch = true
+vim.o.incsearch = true
 
 -- fold
 vim.o.foldmethod = "expr"

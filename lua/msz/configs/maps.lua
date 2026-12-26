@@ -43,7 +43,7 @@ local on_attach_buff = function(buff)
 	MapBuffFunction(buff, "n", "<leader>loo", "<CMD>lua vim.lsp.buf.signature_help()<CR>", "Signature Help")
 	MapBuffFunction(buff, "n", "<leader>li", "<CMD>lua vim.lsp.buf.definition()<CR>", "Definition")
 	MapBuffFunction(buff, "n", "<leader>lii", "<CMD>lua vim.lsp.buf.references()<CR>", "References")
-	MapBuffFunction(buff, "n", "<leader>lu", "<CMD>lua vim.lsp.diagnostic.on_diagnostic()<CR>", "On Diagnostic")
+	MapBuffFunction(buff, "n", "<leader>lu", "<CMD>lua vim.diagnostic.open_float()<CR>", "Open Diagnostic")
 	MapBuffFunction(
 		buff,
 		"n",
@@ -51,10 +51,9 @@ local on_attach_buff = function(buff)
 		"<CMD>lua vim.diagnostic.open_float(nil, { focus = false })<CR>",
 		"Open Float"
 	)
-	MapBuffFunction(buff, "n", "<leader>lyy", "<CMD>lua vim.lsp.buf.format({ async = false })<CR>", "Format")
 	MapBuffFunction(buff, "n", "<leader>ly", "<CMD>lua vim.lsp.buf.rename()<CR>", "Rename")
 	MapBuffFunction(buff, "n", "<leader>lp", "<CMD>lua vim.lsp.buf.code_action()<CR>", "Code Action")
-	MapFunction("n", "<leader>lpp", "<CMD>Trouble toggle lsp win.position=right<CR>", "Trouble LSP")
+	MapBuffFunction(buff, "n", "<leader>lpp", "<CMD>Trouble toggle lsp win.position=right<CR>", "Trouble LSP")
 end
 
 return {
