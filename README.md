@@ -5,7 +5,7 @@ My nvim configuration
 ## requirements
 
 - LazyGit
-- Bpytop
+- btop (or bpytop)
 - cargo(rust)
 - ripgrep
 - fd-find
@@ -31,7 +31,7 @@ If you have an GUI, install this:
 
 ## install development packages
 
-- :MasonInstall netcoredbg eslint_d prettier prettierd stylua tree-sitter-cli xmlformatter typescript-language-server
+- :MasonInstall netcoredbg eslint_d prettier prettierd stylua tree-sitter-cli xmlformatter typescript-language-server isort black csharpier
 
 ## post installation
 

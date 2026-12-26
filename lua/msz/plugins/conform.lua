@@ -16,6 +16,7 @@ return {
         css = { "prettierd", "prettier", stop_after_first = true },
         markdown = { "prettierd", "prettier", stop_after_first = true },
         cs = { "csharpier" },
+        xml = { "xmlformatter" },
       },
       format_on_save = {
         timeout_ms = 500,

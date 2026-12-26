@@ -52,6 +52,7 @@ vim.o.mouse = "a"
 
 -- file
 vim.o.swapfile = false
+vim.o.undofile = true
 vim.o.encoding = "utf-8"
 
 -- command bar

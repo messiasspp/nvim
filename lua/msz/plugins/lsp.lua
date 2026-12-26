@@ -56,13 +56,7 @@ return {
       },
     },
   },
-  {
-    'williamboman/mason-lspconfig.nvim',
-    opts = {
-      automatic_installation = false,
-      handlers = nil,
-    },
-  },
+  { 'williamboman/mason-lspconfig.nvim' },
   {
     'folke/trouble.nvim',
     opts = {},
