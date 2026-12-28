@@ -3,26 +3,33 @@ local icons = require('msz.assets.icons')
 return {
   'nvim-neo-tree/neo-tree.nvim',
   branch = 'v3.x',
+  cmd = 'Neotree',
   dependencies = {
     'nvim-lua/plenary.nvim',
     'nvim-tree/nvim-web-devicons',
     'MunifTanjim/nui.nvim',
   },
   keys = {
-    { "<leader>jj", "<CMD>Neotree toggle<CR>", desc = "Toggle Neotree" },
-    { "<leader>ju", "<CMD>Neotree filesystem position=right<CR>", desc = "Neotree Filesystem" },
-    { "<leader>ji", "<CMD>Neotree buffers position=right<CR>", desc = "Neotree Buffers" },
-    { "<leader>jo", "<CMD>Neotree git_status position=right<CR>", desc = "Neotree Git Status" },
-    { "<leader>jp", "<CMD>Neotree document_symbols position=right<CR>", desc = "Neotree Symbols" },
+    { "<leader>ju", "<CMD>Neotree filesystem position=left<CR>", desc = "Neotree Filesystem" },
+    { "<leader>ji", "<CMD>Neotree buffers position=left<CR>", desc = "Neotree Buffers" },
+    { "<leader>jo", "<CMD>Neotree git_status position=left<CR>", desc = "Neotree Git Status" },
+    { "<leader>jp", "<CMD>Neotree document_symbols position=left<CR>", desc = "Neotree Symbols" },
   },
   opts = {
     close_if_last_window = true,
+    open_files_do_not_replace_types = { 'terminal', 'Trouble', 'trouble', 'qf', 'Outline', 'edgy', 'msz_sidebar_dash', 'msz_ai_sessions', 'sidekick_terminal' },
     popup_border_style = 'rounded',
     enable_git_status = true,
     enable_diagnostics = true,
     window = {
-      position = 'right',
-      width = 50,
+      position = 'left',
+      width = 34,
+      mappings = {
+        ['<space>'] = 'none',
+        ['l'] = 'open',
+        ['h'] = 'close_node',
+        ['P'] = { 'toggle_preview', config = { use_float = true, use_image_nvim = false } },
+      },
     },
     mapping_options = {
       noremap = true,
@@ -33,6 +40,13 @@ return {
         enabled = true,
       },
       use_libuv_file_watcher = true,
+      group_empty_dirs = true,
+      hijack_netrw_behavior = 'open_default',
+      filtered_items = {
+        hide_dotfiles = false,
+        hide_gitignored = false,
+        never_show = { '.git', '.DS_Store' },
+      },
     },
     default_component_configs = {
       icon = {
@@ -47,7 +61,7 @@ return {
       },
       indent = {
         indent_size = 2,
-        with_markers = false,
+        with_markers = true,
         indent_marker = "│",
         last_indent_marker = "└",
         highlight = "NeoTreeIndentMarker",
@@ -102,11 +116,13 @@ return {
     source_selector = {
       winbar = true,
       statusline = false,
+      content_layout = 'center',
+      tabs_layout = 'equal',
       sources = {
-        { source = 'filesystem' },
-        { source = 'buffers' },
-        { source = 'git_status' },
-        { source = 'document_symbols' },
+        { source = 'filesystem', display_name = icons.Folder.Default .. 'Files' },
+        { source = 'buffers', display_name = icons.KindIcons.File .. 'Buffers' },
+        { source = 'git_status', display_name = icons.Git.BranchAlt .. ' Git' },
+        { source = 'document_symbols', display_name = icons.KindIcons.Struct .. 'Symbols' },
       },
     },
   },

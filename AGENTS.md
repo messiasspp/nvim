@@ -22,7 +22,7 @@ The configuration is structured for full-stack and backend development, with ded
         ├── core/              # Vim settings, lazy setup, autocommands, commands
         ├── plugins/           # Lazy.nvim plugin specifications (one file per feature/plugin)
         ├── lsp/               # LSP server declarations and attach/diagnostic handlers
-        ├── configs/           # Keymaps, nvim-cmp completion, and LSP configurations
+        ├── configs/           # Keymaps and LSP configurations
         ├── components/        # Custom UI & terminal wrappers (LazyGit, Bpytop, Terminal)
         └── functions/         # Reusable Lua helpers (.NET builder, path tools, mapping helpers)
 ```
@@ -35,7 +35,7 @@ When modifying or adding new subsystems, strictly respect the startup sequence:
 2. `msz.functions` (defines global helpers such as `MapFunction`, `MapBuffFunction`, `BuildDotnetProject`)
 3. `msz.components` (defines custom terminal/UI components like `LazyGitComponent`, `BpytopComponent`)
 4. `msz.configs.maps` (registers non-plugin keybindings)
-   _(LSP, CMP, and plugins are loaded on-demand via Lazy plugin specs)._
+   _(LSP, blink.cmp, and plugins are loaded on-demand via Lazy plugin specs)._
 
 ---
 
@@ -82,10 +82,12 @@ When modifying or adding new subsystems, strictly respect the startup sequence:
 - **Leader Key**: `<Space>` (`vim.g.mapleader = " "`).
 - **Keymap Conventions**:
   - `<leader>l...`: LSP / Language tooling prefix (e.g., `<leader>li` definition, `<leader>lo` hover, `<leader>ly` rename, `<leader>lyy` format).
+  - `<leader>i...`: Sidekick AI CLI panel (`<leader>ii` toggle, `<leader>is` select CLI, `<leader>ia` toggle `agy`).
+  - `<leader>jj`: Toggle `edgy.nvim` left sidebar (mini-dashboard + Neo-tree).
   - `<leader>lg`: LazyGit floating window.
   - `<leader>lt`: Bpytop system monitor.
   - `<C-h>`, `<C-j>`, `<C-k>`, `<C-l>`: Window navigation.
-  - `<TAB>` / `<S-TAB>`: Next / previous buffer.
+  - `<Tab>` / `<S-Tab>` and `<S-l>` / `<S-h>`: Next / previous buffer (`bufferline.nvim`).
   - `<C-s>` / `<leader><C-s>`: Save current / save all.
   - `<leader>[` / `<leader>]`: Horizontal / vertical splits.
 

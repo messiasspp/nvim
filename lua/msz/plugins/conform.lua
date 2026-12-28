@@ -16,18 +16,19 @@ return {
         css = { "prettierd", "prettier", stop_after_first = true },
         markdown = { "prettierd", "prettier", stop_after_first = true },
         cs = { "csharpier" },
+        go = { "gofmt" },
         xml = { "xmlformatter" },
       },
       format_on_save = {
-        timeout_ms = 500,
-        lsp_fallback = true,
+        timeout_ms = 1500,
+        lsp_format = "fallback",
       },
     },
     keys = {
       {
         "<leader>lyy",
         function()
-          require("conform").format({ async = true, lsp_fallback = true })
+          require("conform").format({ async = true, lsp_format = "fallback" })
         end,
         mode = "",
         desc = "Format Buffer (Conform)",

@@ -9,7 +9,7 @@ return {
     },
     opts = {
       size = 10,
-      open_mapping = [[`]],
+      open_mapping = [[<C-\>]],
       shading_factor = 2,
       direction = "float",
       shell = "zsh",

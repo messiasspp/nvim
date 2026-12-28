@@ -1,6 +1,7 @@
 return {
   {
     'pmizio/typescript-tools.nvim',
+    ft = { 'typescript', 'typescriptreact', 'javascript', 'javascriptreact' },
     dependencies = { 'nvim-lua/plenary.nvim', 'neovim/nvim-lspconfig' },
     config = function(_, opts)
       local handlers = require('msz.lsp.handlers')

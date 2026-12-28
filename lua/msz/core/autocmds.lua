@@ -6,7 +6,7 @@ end
 vim.api.nvim_create_autocmd("TextYankPost", {
   group = augroup("highlight_yank"),
   callback = function()
-    (vim.hl or vim.highlight).on_yank()
+    (vim.hl.hl_op or vim.hl.on_yank)()
   end,
 })
 
@@ -24,7 +24,7 @@ vim.api.nvim_create_autocmd({ "VimResized" }, {
 vim.api.nvim_create_autocmd("BufReadPost", {
   group = augroup("last_loc"),
   callback = function()
-    local exclude = { "gitcommit" }
+    local exclude = { "gitcommit", "gitrebase" }
     local buf = vim.api.nvim_get_current_buf()
     if vim.tbl_contains(exclude, vim.bo[buf].filetype) or vim.b[buf].msz_last_loc then
       return

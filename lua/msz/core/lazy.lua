@@ -34,8 +34,8 @@ require('lazy').setup({
   defaults = {
     lazy = true,
   },
-  install = { colorscheme = { 'habamax' } },
-  checker = { enabled = true },
+  install = { colorscheme = { 'catppuccin' } },
+  checker = { enabled = true, notify = false },
   ui = {
     size = { width = 0.8, height = 0.8 },
     wrap = true,

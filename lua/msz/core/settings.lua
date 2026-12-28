@@ -28,7 +28,6 @@ vim.o.guicursor =
 -- appearance
 vim.o.termguicolors = true
 vim.o.signcolumn = "yes:2"
-vim.o.syntax = "on"
 vim.o.ruler = true
 
 -- buffer
@@ -53,7 +52,6 @@ vim.o.mouse = "a"
 -- file
 vim.o.swapfile = false
 vim.o.undofile = true
-vim.o.encoding = "utf-8"
 
 -- command bar
 vim.o.wildmenu = true
@@ -64,7 +62,8 @@ vim.o.showcmdloc = "statusline"
 -- edditing
 vim.o.ttimeout = true
 vim.o.ttimeoutlen = 50
-vim.o.updatetime = 4000
+vim.o.timeoutlen = 300
+vim.o.updatetime = 250
 vim.o.confirm = true
 
 -- search
@@ -73,7 +72,7 @@ vim.o.incsearch = true
 
 -- fold
 vim.o.foldmethod = "expr"
-vim.o.foldexpr = "nvim_treesitter#foldexpr()"
+vim.o.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 vim.o.foldlevel = 4
 
 -- ai

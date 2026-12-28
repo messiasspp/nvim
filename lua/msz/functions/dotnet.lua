@@ -1,39 +1,32 @@
 function BuildDotnetProject()
-  local filename = os.tmpname()
+  vim.system(
+    { 'dotnet', 'build' },
+    { text = true },
+    vim.schedule_wrap(function(obj)
+      if obj.code == 0 then
+        NotifyComponent({
+          title = 'Build success',
+          type = 'info',
+          content = 'dotnet build succeeded',
+        })
+        return
+      end
 
-  local command = "dotnet build > " .. filename
+      NotifyComponent({
+        title = 'Build error',
+        type = 'error',
+        content = 'dotnet build failed (exit ' .. obj.code .. ')',
+      })
 
-  os.execute(command)
+      local output = (obj.stdout or '') .. (obj.stderr or '')
+      local lines = vim.split(output, '\n', { plain = true })
 
-  local file = io.open(filename, 'r')
-
-  if not file then
-    NotifyComponent({
-      title = 'File not found',
-      type = 'error',
-      content = filename,
-    })
-
-    return
-  end
-
-  local fileContent = file:read("*a")
-
-  file:close()
-
-  if fileContent:find("0 Error") then
-    NotifyComponent({
-      title = 'Build success',
-      type = 'success',
-      content = 'command: ' .. command,
-    })
-  else
-    NotifyComponent({
-      title = 'Build error',
-      type = 'error',
-      content = 'command: ' .. command,
-    })
-
-    vim.cmd(string.format("45vsplit %s", filename))
-  end
+      vim.cmd('45vnew')
+      local buf = vim.api.nvim_get_current_buf()
+      vim.bo[buf].buftype = 'nofile'
+      vim.bo[buf].bufhidden = 'wipe'
+      vim.bo[buf].swapfile = false
+      vim.api.nvim_buf_set_lines(buf, 0, -1, false, lines)
+    end)
+  )
 end

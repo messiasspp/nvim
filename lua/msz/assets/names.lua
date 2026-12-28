@@ -1,7 +1,7 @@
 local icons = require("msz.assets.icons")
 
 local fullName = "Messias Soares"
-local githubProfile = "soaresmessiasg130"
+local githubProfile = "messiasspp"
 
 local M = {}
 

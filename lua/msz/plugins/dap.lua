@@ -16,6 +16,7 @@ return {
       { "<F8>", "<CMD>DapStepOver<CR>", desc = "DAP Step Over" },
       { "<F9>", "<CMD>DapTerminate<CR>", desc = "DAP Terminate" },
       { "<F10>", "<CMD>DapToggleBreakpoint<CR>", desc = "DAP Toggle Breakpoint" },
+      { "<leader>du", function() require("dapui").toggle() end, desc = "DAP UI Toggle" },
     },
     config = function()
       local dap = require('dap')
@@ -86,7 +87,7 @@ return {
 
       dap.adapters.coreclr = {
         type = 'executable',
-        command = os.getenv('HOME') .. '/.local/share/nvim/mason/packages/netcoredbg/libexec/netcoredbg/netcoredbg',
+        command = vim.fn.stdpath('data') .. '/mason/bin/netcoredbg',
         args = { '--interpreter=vscode' },
       }
 
@@ -102,18 +103,18 @@ return {
       end
 
       -- Signs & Highlights
-      vim.api.nvim_set_hl(0, 'red', { bg = 'none', fg = colors.palette.red })
-      vim.api.nvim_set_hl(0, 'pink', { bg = 'none', fg = colors.palette.pink })
-      vim.api.nvim_set_hl(0, 'blue', { bg = 'none', fg = colors.palette.blue })
-      vim.api.nvim_set_hl(0, 'green', { bg = 'none', fg = colors.palette.green })
-      vim.api.nvim_set_hl(0, 'yellow', { bg = 'none', fg = colors.palette.yellow })
-      vim.api.nvim_set_hl(0, 'orange', { bg = 'none', fg = colors.palette.orange })
+      vim.api.nvim_set_hl(0, 'DapRed', { bg = 'none', fg = colors.palette.red })
+      vim.api.nvim_set_hl(0, 'DapPink', { bg = 'none', fg = colors.palette.pink })
+      vim.api.nvim_set_hl(0, 'DapBlue', { bg = 'none', fg = colors.palette.blue })
+      vim.api.nvim_set_hl(0, 'DapGreen', { bg = 'none', fg = colors.palette.green })
+      vim.api.nvim_set_hl(0, 'DapYellow', { bg = 'none', fg = colors.palette.yellow })
+      vim.api.nvim_set_hl(0, 'DapOrange', { bg = 'none', fg = colors.palette.orange })
 
-      vim.fn.sign_define('DapBreakpoint', { text = icons.Circle.Big, texthl = 'red' })
-      vim.fn.sign_define('DapBreakpointCondition', { text = icons.Action.Select, texthl = 'blue' })
-      vim.fn.sign_define('DapBreakpointRejected', { text = icons.Action.CloseAlt, texthl = 'pink' })
-      vim.fn.sign_define('DapStopped', { text = icons.Arrow.Right, texthl = 'green' })
-      vim.fn.sign_define('DapLogPoint', { text = icons.Common.Comment, texthl = 'yellow' })
+      vim.fn.sign_define('DapBreakpoint', { text = icons.Circle.Big, texthl = 'DapRed' })
+      vim.fn.sign_define('DapBreakpointCondition', { text = icons.Action.Select, texthl = 'DapBlue' })
+      vim.fn.sign_define('DapBreakpointRejected', { text = icons.Action.CloseAlt, texthl = 'DapPink' })
+      vim.fn.sign_define('DapStopped', { text = icons.Arrow.Right, texthl = 'DapGreen' })
+      vim.fn.sign_define('DapLogPoint', { text = icons.Common.Comment, texthl = 'DapYellow' })
     end,
   },
 }

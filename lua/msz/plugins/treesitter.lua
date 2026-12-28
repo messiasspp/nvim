@@ -1,28 +1,25 @@
 return {
-  { "norcalli/nvim-colorizer.lua" },
+  {
+    "norcalli/nvim-colorizer.lua",
+    event = { "BufReadPost", "BufNewFile" },
+    config = function()
+      require("colorizer").setup()
+    end,
+  },
   {
     "nvim-treesitter/nvim-treesitter",
-    event = { "BufReadPost", "BufNewFile" },
-    build = function()
-      require("nvim-treesitter.install").update({ with_sync = true })()
-    end,
-    opts = {
-      sync_install = false,
-      auto_install = true,
-      highlight = {
-        enable = true,
-        disable = {},
-        additional_vim_regex_highlighting = false,
-      },
-      indent = { enable = true },
-      ignore_install = {},
-      ensure_installed = {
+    lazy = false,
+    build = ":TSUpdate",
+    config = function()
+      local ts = require("nvim-treesitter")
+      ts.setup({})
+
+      local ensure_installed = {
         "html",
         "css",
         "javascript",
         "c_sharp",
         "json",
-        "jsonc",
         "lua",
         "dart",
         "java",
@@ -32,7 +29,30 @@ return {
         "c",
         "bash",
         "regex",
-      },
-    },
+      }
+
+      local ok, installed = pcall(ts.get_installed)
+      if ok and type(installed) == "table" then
+        local installed_set = {}
+        for _, lang in ipairs(installed) do
+          installed_set[lang] = true
+        end
+        local missing = vim.tbl_filter(function(lang)
+          return not installed_set[lang]
+        end, ensure_installed)
+        if #missing > 0 and vim.fn.executable("tree-sitter") == 1 then
+          ts.install(missing)
+        end
+      end
+
+      vim.api.nvim_create_autocmd("FileType", {
+        group = vim.api.nvim_create_augroup("msz_treesitter", { clear = true }),
+        callback = function(args)
+          if pcall(vim.treesitter.start, args.buf) then
+            vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+          end
+        end,
+      })
+    end,
   },
 }

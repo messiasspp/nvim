@@ -1,7 +1,7 @@
-local notify = require('notify')
-
 function NotifyComponent(props)
-  notify(props.content, props.type, {
-    title = props.title
+  local notify = require("notify")
+  local level = props.type == "success" and "info" or props.type
+  notify(props.content, level, {
+    title = props.title,
   })
 end

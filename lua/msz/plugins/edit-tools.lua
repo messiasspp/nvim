@@ -31,6 +31,7 @@ return {
   },
   {
     "numToStr/Comment.nvim",
+    event = "VeryLazy",
     dependencies = {
       "JoosepAlviste/nvim-ts-context-commentstring",
     },
@@ -60,6 +61,7 @@ return {
   },
   {
     "karb94/neoscroll.nvim",
+    event = "VeryLazy",
     opts = {
       hide_cursor = true,
       stop_eof = true,
@@ -69,5 +71,9 @@ return {
       performance_mode = false,
     },
   },
-  { "windwp/nvim-ts-autotag" },
+  {
+    "windwp/nvim-ts-autotag",
+    event = { "BufReadPre", "BufNewFile" },
+    opts = {},
+  },
 }

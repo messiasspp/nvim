@@ -6,8 +6,9 @@ return {
   {
     "mistricky/codesnap.nvim",
     build = "make",
+    cmd = { "CodeSnap", "CodeSnapSave", "CodeSnapHighlight", "CodeSnapSaveHighlight", "CodeSnapSaveTimestamp" },
     keys = {
-      { "<leader>cs", "<cmd>CodeSnapSaveTimestamp<cr>", mode = "x", desc = "Save CodeSnap with timestamp" },
+      { "<leader>cs", ":CodeSnapSaveTimestamp<cr>", mode = "x", desc = "Save CodeSnap with timestamp" },
     },
     opts = {
       title = names.Me.FullName,
@@ -28,11 +29,10 @@ return {
       vim.api.nvim_create_user_command("CodeSnapSaveTimestamp", function()
         local timestamp = os.date("%Y%m%d%H%M%S")
         local save_dir = os.getenv("HOME") .. "/Pictures/CodeSnap/"
-        local filename = "codesnap-" .. timestamp .. ".png"
+        local filepath = save_dir .. "codesnap-" .. timestamp .. ".png"
 
-        codesnap.setup({ save_path = save_dir .. filename })
-        vim.cmd("CodeSnapSave")
-        codesnap.setup({ save_path = save_dir })
+        vim.fn.mkdir(save_dir, "p")
+        codesnap.save(filepath)
       end, { range = true })
     end,
   },

@@ -8,7 +8,11 @@ M.list = {
     ensure_installed = true,
     setup = {
       settings = {
-        Lua = {},
+        Lua = {
+          completion = {
+            callSnippet = 'Replace',
+          },
+        },
       },
     },
   },
@@ -18,33 +22,8 @@ M.list = {
     install_by_mason = true,
     ensure_installed = true,
     setup = {
-      settings = {
-        completion = {
-          callSnippet = 'Replace',
-        },
-      },
-    }
-  },
-  {
-    id = 'omnisharp',
-    -- Pin to v1.39.15: mason-registry requests omnisharp-linux-x64-net6.0.zip,
-    -- which was dropped in OmniSharp v1.40.0/v2.0.0.
-    version = 'v1.39.15',
-    install_by_mason = true,
-    ensure_installed = true,
-    setup = {
-      enable_editorconfig_support = true,
-      enable_ms_build_load_projects_on_demand = false,
-      enable_roslyn_analyzers = false,
-      organize_imports_on_format = true,
-      enable_import_completion = true,
-      sdk_include_prereleases = true,
-      settings = {
-        completion = {
-          callSnippet = 'Replace',
-        },
-      },
-    }
+      settings = {},
+    },
   },
   {
     id = 'eslint',
@@ -52,11 +31,7 @@ M.list = {
     install_by_mason = true,
     ensure_installed = true,
     setup = {
-      settings = {
-        completion = {
-          callSnippet = 'Replace',
-        },
-      },
+      settings = {},
     },
   },
   {
@@ -65,12 +40,8 @@ M.list = {
     install_by_mason = true,
     ensure_installed = true,
     setup = {
-      settings = {
-        completion = {
-          callSnippet = 'Replace',
-        },
-      },
-    }
+      settings = {},
+    },
   },
   {
     id = 'cssls',
@@ -78,12 +49,8 @@ M.list = {
     install_by_mason = true,
     ensure_installed = true,
     setup = {
-      settings = {
-        completion = {
-          callSnippet = 'Replace',
-        },
-      },
-    }
+      settings = {},
+    },
   },
   {
     id = 'jsonls',
@@ -91,12 +58,8 @@ M.list = {
     install_by_mason = true,
     ensure_installed = true,
     setup = {
-      settings = {
-        completion = {
-          callSnippet = 'Replace',
-        },
-      },
-    }
+      settings = {},
+    },
   },
   {
     id = 'dockerls',
@@ -104,12 +67,8 @@ M.list = {
     install_by_mason = true,
     ensure_installed = true,
     setup = {
-      settings = {
-        completion = {
-          callSnippet = 'Replace',
-        },
-      },
-    }
+      settings = {},
+    },
   },
   {
     id = 'marksman',
@@ -117,12 +76,8 @@ M.list = {
     install_by_mason = true,
     ensure_installed = true,
     setup = {
-      settings = {
-        completion = {
-          callSnippet = 'Replace',
-        },
-      },
-    }
+      settings = {},
+    },
   },
   {
     id = 'clojure_lsp',
@@ -130,12 +85,8 @@ M.list = {
     install_by_mason = true,
     ensure_installed = true,
     setup = {
-      settings = {
-        completion = {
-          callSnippet = 'Replace',
-        },
-      },
-    }
+      settings = {},
+    },
   },
   {
     id = 'lemminx',
@@ -143,11 +94,7 @@ M.list = {
     install_by_mason = true,
     ensure_installed = true,
     setup = {
-      settings = {
-        completion = {
-          callSnippet = 'Replace',
-        },
-      },
+      settings = {},
     },
   },
   {
@@ -156,11 +103,7 @@ M.list = {
     install_by_mason = true,
     ensure_installed = true,
     setup = {
-      settings = {
-        completion = {
-          callSnippet = 'Replace',
-        },
-      },
+      settings = {},
     },
   },
   {
@@ -169,11 +112,7 @@ M.list = {
     install_by_mason = true,
     ensure_installed = true,
     setup = {
-      settings = {
-        completion = {
-          callSnippet = 'Replace',
-        },
-      },
+      settings = {},
     },
   },
   {

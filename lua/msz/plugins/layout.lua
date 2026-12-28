@@ -14,22 +14,52 @@ local rightSeparator = {
 }
 
 local function macro_recording()
+  local parts = {}
   local recorded = vim.fn.reg_recorded()
   local recording = vim.fn.reg_recording()
 
-  if recording ~= "" then
-    recording = icons.Circle.Big .. " @" .. recording
-  end
-
   if recorded ~= "" then
-    recorded = icons.Action.Select .. " @" .. recorded
+    table.insert(parts, icons.Action.Select .. " @" .. recorded)
   end
 
-  return recorded .. " " .. recording
+  if recording ~= "" then
+    table.insert(parts, icons.Circle.Big .. " @" .. recording)
+  end
+
+  return table.concat(parts, " ")
+end
+
+local function active_lsp()
+  local clients = vim.lsp.get_clients({ bufnr = 0 })
+  if #clients == 0 then
+    return ""
+  end
+  local names = {}
+  for _, client in ipairs(clients) do
+    table.insert(names, client.name)
+  end
+  return icons.Common.Gears .. table.concat(names, ", ")
 end
 
 return {
-  { "stevearc/dressing.nvim" },
+  {
+    "nvim-tree/nvim-web-devicons",
+    opts = function()
+      local by_filename = {}
+      local by_extension = {}
+      for name, spec in pairs(icons.WebDevIcons) do
+        if name == "angular.json" then
+          by_filename[name] = spec
+        else
+          by_extension[name] = spec
+        end
+      end
+      return {
+        override_by_filename = by_filename,
+        override_by_extension = by_extension,
+      }
+    end,
+  },
   {
     "rcarriga/nvim-notify",
     opts = {
@@ -52,38 +82,20 @@ return {
     dependencies = { "nvim-tree/nvim-web-devicons" },
     opts = {
       options = {
+        theme = "auto",
         icons_enabled = true,
         component_separators = { left = "", right = "" },
         section_separators = { left = "", right = "" },
         always_divide_middle = true,
         globalstatus = true,
+        disabled_filetypes = {
+          statusline = { "snacks_dashboard" },
+          winbar = { "snacks_dashboard" },
+        },
         refresh = {
-          statusline = 1000,
-          tabline = 1000,
-          winbar = 1000,
-        },
-      },
-      tabline = {
-        lualine_a = {
-          {
-            "buffers",
-            separator = mainSeparator,
-          },
-        },
-        lualine_b = {},
-        lualine_c = {},
-        lualine_x = { "diagnostics" },
-        lualine_y = {
-          {
-            "diff",
-            separator = leftSeparator,
-          },
-        },
-        lualine_z = {
-          {
-            "branch",
-            separator = mainSeparator,
-          },
+          statusline = 100,
+          tabline = 100,
+          winbar = 100,
         },
       },
       sections = {
@@ -94,57 +106,57 @@ return {
           },
         },
         lualine_b = {
-          { "selectioncount" },
-          { "searchcount" },
-          { "progress" },
           {
-            "location",
+            "branch",
+            icon = icons.Git.BranchAlt,
+          },
+          { "diff" },
+          {
+            "diagnostics",
+            symbols = {
+              error = icons.Diagnostics.Error,
+              warn = icons.Diagnostics.Warn,
+              info = icons.Diagnostics.Info,
+              hint = icons.Diagnostics.Hint,
+            },
             separator = rightSeparator,
           },
         },
         lualine_c = {
-          {
-            "macro_recording",
-            fmt = macro_recording,
-          },
+          { "filename", path = 1 },
+          { macro_recording },
         },
-        lualine_x = {},
+        lualine_x = {
+          { active_lsp },
+          { "selectioncount" },
+          { "searchcount" },
+        },
         lualine_y = {
           {
             "filetype",
             separator = leftSeparator,
           },
           "encoding",
+          "fileformat",
+        },
+        lualine_z = {
+          { "progress" },
           {
-            "fileformat",
-            separator = rightSeparator,
+            "location",
+            separator = mainSeparator,
           },
         },
-        lualine_z = {},
       },
-      -- extensions = {
-      --   'quickfix',
-      --   'aerial',
-      --   'chadtree',
-      --   'ctrlspace',
-      --   'fern',
-      --   'fugitive',
-      --   'fzf',
-      --   'lazy',
-      --   'man',
-      --   'mason',
-      --   'mundo',
-      --   'neo-tree',
-      --   'nerdtree',
-      --   'nvim-dap-ui',
-      --   'nvim-tree',
-      --   'oil',
-      --   'overseer',
-      --   'quickfix',
-      --   'symbols-outline',
-      --   'toggleterm',
-      --   'trouble',
-      -- },
+      extensions = {
+        "lazy",
+        "mason",
+        "neo-tree",
+        "nvim-dap-ui",
+        "oil",
+        "quickfix",
+        "toggleterm",
+        "trouble",
+      },
     },
   },
 }

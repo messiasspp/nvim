@@ -1,7 +1,11 @@
 return {
   {
     'nvim-telescope/telescope.nvim',
-    dependencies = { 'nvim-lua/plenary.nvim' },
+    cmd = 'Telescope',
+    dependencies = {
+      'nvim-lua/plenary.nvim',
+      { 'nvim-telescope/telescope-fzf-native.nvim', build = 'make' },
+    },
     keys = {
       { "<leader>ff", function() require("telescope.builtin").find_files() end, desc = "Find Files" },
       { "<leader>fg", function() require("telescope.builtin").live_grep() end, desc = "Live Grep" },
@@ -12,72 +16,22 @@ return {
       { "<leader>fa", function() require("telescope.builtin").diagnostics() end, desc = "Diagnostics" },
     },
     opts = {
-      pickers = {
-        find_files = {
-          layout_config = {
-            vertical = {
-              width = 0.80,
-              height = 0.95,
-              mirror = true,
-            },
-          },
-        },
-        live_grep = {
-          layout_config = {
-            vertical = {
-              width = 0.80,
-              height = 0.95,
-              mirror = true,
-            },
-          },
-        },
-        buffers = {
-          layout_config = {
-            vertical = {
-              width = 0.80,
-              height = 0.95,
-              mirror = true,
-            },
-          },
-        },
-        help_tags = {
-          layout_config = {
-            vertical = {
-              width = 0.80,
-              height = 0.95,
-              mirror = true,
-            },
-          },
-        },
-        git_status = {
-          layout_config = {
-            vertical = {
-              width = 0.80,
-              height = 0.95,
-              mirror = true,
-            },
-          },
-        },
-        git_commits = {
-          layout_config = {
-            vertical = {
-              width = 0.80,
-              height = 0.95,
-              mirror = true,
-            },
-          },
-        },
-        diagnostics = {
-          layout_config = {
-            vertical = {
-              width = 0.80,
-              height = 0.95,
-              mirror = true,
-            },
+      defaults = {
+        layout_strategy = "vertical",
+        layout_config = {
+          vertical = {
+            width = 0.80,
+            height = 0.95,
+            mirror = true,
           },
         },
       },
       extensions = {},
     },
+    config = function(_, opts)
+      local telescope = require("telescope")
+      telescope.setup(opts)
+      pcall(telescope.load_extension, "fzf")
+    end,
   },
 }

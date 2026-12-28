@@ -1,5 +1,5 @@
 return {
-  { 'folke/neoconf.nvim' },
+  { 'folke/neoconf.nvim', cmd = 'Neoconf', opts = {} },
   {
     "folke/lazydev.nvim",
     ft = "lua",
